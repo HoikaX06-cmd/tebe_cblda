@@ -1,0 +1,27 @@
+name: Export VIctory NVIDIA source archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release asset and verify checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            "https://github.com/HoikaX06-cmd/tebe_cblda/releases/download/release/trustno1-coder--VIctory-NVIDIA-v2026.12.01.01-test.zip" \
+            -o source.zip
+          echo "7bc9fe2ee0e4788a00b95f704c39b4b404a70d8a833de0012d588ea3b54671b8  source.zip" | sha256sum -c -
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: victory-nvidia-source-zip
+          path: source.zip
+          if-no-files-found: error
+          retention-days: 1
